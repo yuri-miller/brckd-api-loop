@@ -10,6 +10,8 @@ def next_queued(reg):
     return None
 def author_packet(job):
     r = requests.post("https://api.openai.com/v1/chat/completions", headers={"Authorization": f"Bearer {OPENAI_KEY}"}, json={"model": "gpt-4o-mini", "messages": [{"role": "system", "content": "Author a concise job packet for a coding task. Return JSON with keys: instructions, files_touched, acceptance_criteria, test_cmd."}, {"role": "user", "content": json.dumps(job)}]}, timeout=120)
+    print(r.status_code)
+    print(r.text)
     return r.json()["choices"][0]["message"]["content"]
 def execute_claude(packet):
     r = requests.post("https://api.anthropic.com/v1/messages", headers={"x-api-key": ANTHROPIC_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json"}, json={"model": "claude-sonnet-4-5", "max_tokens": 2000, "messages": [{"role": "user", "content": packet}]}, timeout=300)
@@ -31,3 +33,38 @@ def main():
     save_register(reg)
     print(f"Done {job['id']} author={job['author_seconds']}s exec={job['exec_seconds']}s")
 if __name__ == "__main__": main()
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
+
