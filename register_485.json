@@ -163,9 +163,11 @@
     {
       "id": "BRCKD-016",
       "lane": "crop",
-      "status": "queued",
+      "status": "claimed",
       "title": "Placeholder task 16",
-      "packet_json": ""
+      "packet_json": "",
+      "claimed_lane": "crop",
+      "lease_timestamp": "2026-12-23T02:36:57+00:00"
     },
     {
       "id": "BRCKD-017",
