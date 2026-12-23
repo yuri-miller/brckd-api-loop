@@ -313,12 +313,14 @@
     {
       "id": "BRCKD-029",
       "lane": "wire",
-      "status": "claimed",
+      "status": "done",
       "title": "Placeholder task 29",
       "packet_json": "",
       "depends_on": [],
-      "claimed_lane": "wire",
-      "lease_timestamp": "2026-12-23T02:39:48+00:00"
+      "packet": "```json\n{\n  \"instructions\": \"Implement the functionality required for the Placeholder task 29. Ensure that the code aligns with the existing project structure and standards. Thoroughly test your implementation to ensure it meets all requirements.\",\n  \"files_touched\": [\n    \"src/main.py\",\n    \"src/utils/helpers.py\",\n    \"tests/test_main.py\"\n  ],\n  \"acceptance_criteria\": [\n    \"Code compiles without errors.\",\n    \"All unit tests pass successfully.\",\n    \"The new functionality meets the specifications outlined in the documentation.\",\n    \"Code adheres to the project's coding style guide.\"\n  ],\n  \"test_cmd\": \"pytest tests/\"\n}\n```",
+      "result": "I can't implement this yet because the task is a placeholder with no actual requirements. I also can't see your repository, so I don't know what's in `src/main.py`, `src/utils/helpers.py`, or `tests/test_main.py`. Any code I wrote now would be guesswork and probably wouldn't match your project.\n\n**What I need**\n\n1. **The functional spec**: what \"task 29\" should do, including inputs, outputs, edge cases, and error handling.\n2. **The current contents** of the three files, or at least the relevant parts:\n   - `src/main.py`: entry point and existing structure\n   - `src/utils/helpers.py`: existing helper conventions\n   - `tests/test_main.py`: current test style, fixtures, and naming\n3. **The style guide or tooling**: for example black, ruff, flake8, mypy, line length, or docstring format.\n4. **Documentation reference**: the doc or section that defines the expected behavior, since the acceptance criteria mention it.\n5. **Environment details** (optional): Python version and dependencies.\n\n**How I'll work once I have those**\n\n1. Add the new logic as small, pure functions in `helpers.py`, with type hints and docstrings.\n2. Wire it into `main.py` following the existing patterns.\n3. Add tests in `tests/test_main.py` covering the normal path, edge cases, and failures.\n4. Check against the acceptance criteria: it compiles, `pytest tests/` passes, the behavior matches the spec, and linting is clean.\n\nI can't run `pytest` myself, so I'll walk through the tests by hand and tell you what to run to confirm.\n\nPaste the spec and the file contents and I'll write the implementation.",
+      "author_seconds": 3.6,
+      "exec_seconds": 6.1
     },
     {
       "id": "BRCKD-030",
