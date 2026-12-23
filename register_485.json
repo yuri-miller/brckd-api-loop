@@ -26,11 +26,13 @@
     {
       "id": "BRCKD-003",
       "lane": "wire",
-      "status": "claimed",
+      "status": "done",
       "title": "Placeholder task 3",
       "packet_json": "",
-      "claimed_lane": "wire",
-      "lease_timestamp": "2026-12-23T02:34:55+00:00"
+      "packet": "```json\n{\n  \"instructions\": \"Implement the required functionality for Placeholder task 3 in the codebase. Ensure that your code adheres to the existing coding standards and is well-documented.\",\n  \"files_touched\": [\n    \"src/main.py\",\n    \"src/utils.py\",\n    \"README.md\"\n  ],\n  \"acceptance_criteria\": [\n    \"Code compiles without errors.\",\n    \"All existing unit tests pass.\",\n    \"Add new unit tests covering the implemented functionality.\",\n    \"Documentation in README.md is updated accordingly.\"\n  ],\n  \"test_cmd\": \"pytest src/tests/test_main.py\"\n}\n```",
+      "result": "I can't implement this yet because the task is a placeholder and I can't see your codebase.\n\n**What's missing**\n- **The functionality itself.** \"Placeholder task 3\" doesn't say what the code should do. I'd have to invent a feature, and it would probably not match what you need.\n- **The files.** I don't have the contents of `src/main.py`, `src/utils.py`, `README.md`, or `src/tests/test_main.py`. Without them I can't follow your coding standards, avoid breaking existing tests, or fit into your structure.\n- **Tooling.** I can't run `pytest src/tests/test_main.py` here, so I couldn't verify that the code compiles or that the tests pass.\n\n**What I need from you**\n1. A description of the feature or fix, including inputs, outputs, and edge cases.\n2. The relevant contents of `src/main.py` and `src/utils.py`, or at least the functions involved.\n3. The existing test file, so I can match its style (fixtures, naming, parametrization).\n4. The README section that should be updated, or the whole file.\n5. Any style conventions, such as docstring format, type hints, or linter config.\n\n**What I'll deliver once I have that**\n- Implementation changes in `src/main.py` and `src/utils.py`, with docstrings and type hints.\n- New tests in `src/tests/test_main.py` covering normal cases, edge cases, and error handling.\n- A README update describing the new functionality and its usage.\n- A short summary of the changes and how to run the tests.\n\nIf you'd rather I proceed on an assumption, give me a one-line description of the feature (for example, \"add a `slugify()` helper in utils and use it in main\") and I'll write it out in full.",
+      "author_seconds": 2.9,
+      "exec_seconds": 5.9
     },
     {
       "id": "BRCKD-004",
