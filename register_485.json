@@ -351,12 +351,14 @@
     {
       "id": "BRCKD-032",
       "lane": "crop",
-      "status": "claimed",
+      "status": "done",
       "title": "Placeholder task 32",
       "packet_json": "",
       "depends_on": [],
-      "claimed_lane": "crop",
-      "lease_timestamp": "2026-12-23T02:40:20+00:00"
+      "packet": "```json\n{\n  \"instructions\": \"Complete the coding task by implementing the required functionality as specified. Ensure to follow best practices and include comments for clarity.\",\n  \"files_touched\": [\n    \"src/main.py\",\n    \"src/utils.py\",\n    \"tests/test_main.py\"\n  ],\n  \"acceptance_criteria\": [\n    \"Code compiles without errors.\",\n    \"All unit tests pass successfully.\",\n    \"Functionality meets the project requirements outlined in the task documentation.\",\n    \"Code is well-documented and follows the project's coding standards.\"\n  ],\n  \"test_cmd\": \"python -m unittest discover -s tests\"\n}\n```",
+      "result": "The JSON describes the task's format, but not the task itself. \"Implement the required functionality as specified\" doesn't say what the functionality is, and I can't see the repo or the task documentation. I'd rather not invent requirements and hand you code that passes tests I made up.\n\n**What I need:**\n1. **The actual requirement:** what the feature or fix should do, including inputs, outputs, and edge cases.\n2. **The current contents** of `src/main.py`, `src/utils.py`, and `tests/test_main.py`, if they already exist.\n3. **Any existing tests or failures**, such as the output of `python -m unittest discover -s tests`.\n4. **Constraints:** Python version, allowed dependencies, and style rules (type hints, docstring format, linter).\n\n**Setup note:** with `python -m unittest discover -s tests`, run the command from the project root. Tests can then import with `from src.main import ...` and `from src.utils import ...`, since `python -m` puts the current directory on `sys.path`. If `src/` has no `__init__.py`, it still works as a namespace package on Python 3.3+, but adding one is cleaner.\n\n**Expected layout:**\n```\nproject/\n\u251c\u2500\u2500 src/\n\u2502   \u251c\u2500\u2500 __init__.py\n\u2502   \u251c\u2500\u2500 main.py      # entry point / core logic\n\u2502   \u2514\u2500\u2500 utils.py     # helper functions\n\u2514\u2500\u2500 tests/\n    \u2514\u2500\u2500 test_main.py # must match test*.py for discovery\n```\n\nOnce you paste the task description and the existing code, I'll implement it with docstrings and comments, and write tests that cover the acceptance criteria.",
+      "author_seconds": 3.1,
+      "exec_seconds": 7.6
     },
     {
       "id": "BRCKD-033",
