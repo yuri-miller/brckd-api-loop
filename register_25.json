@@ -1,0 +1,154 @@
+{
+  "jobs": [
+    {
+      "id": "BRCKD-001",
+      "lane": "wire",
+      "status": "queued",
+      "title": "Placeholder task 1"
+    },
+    {
+      "id": "BRCKD-002",
+      "lane": "crop",
+      "status": "queued",
+      "title": "Placeholder task 2"
+    },
+    {
+      "id": "BRCKD-003",
+      "lane": "wire",
+      "status": "queued",
+      "title": "Placeholder task 3"
+    },
+    {
+      "id": "BRCKD-004",
+      "lane": "crop",
+      "status": "queued",
+      "title": "Placeholder task 4"
+    },
+    {
+      "id": "BRCKD-005",
+      "lane": "wire",
+      "status": "queued",
+      "title": "Placeholder task 5"
+    },
+    {
+      "id": "BRCKD-006",
+      "lane": "crop",
+      "status": "queued",
+      "title": "Placeholder task 6"
+    },
+    {
+      "id": "BRCKD-007",
+      "lane": "wire",
+      "status": "queued",
+      "title": "Placeholder task 7"
+    },
+    {
+      "id": "BRCKD-008",
+      "lane": "crop",
+      "status": "queued",
+      "title": "Placeholder task 8"
+    },
+    {
+      "id": "BRCKD-009",
+      "lane": "wire",
+      "status": "queued",
+      "title": "Placeholder task 9"
+    },
+    {
+      "id": "BRCKD-010",
+      "lane": "crop",
+      "status": "queued",
+      "title": "Placeholder task 10"
+    },
+    {
+      "id": "BRCKD-011",
+      "lane": "wire",
+      "status": "queued",
+      "title": "Placeholder task 11"
+    },
+    {
+      "id": "BRCKD-012",
+      "lane": "crop",
+      "status": "queued",
+      "title": "Placeholder task 12"
+    },
+    {
+      "id": "BRCKD-013",
+      "lane": "wire",
+      "status": "queued",
+      "title": "Placeholder task 13"
+    },
+    {
+      "id": "BRCKD-014",
+      "lane": "crop",
+      "status": "queued",
+      "title": "Placeholder task 14"
+    },
+    {
+      "id": "BRCKD-015",
+      "lane": "wire",
+      "status": "queued",
+      "title": "Placeholder task 15"
+    },
+    {
+      "id": "BRCKD-016",
+      "lane": "crop",
+      "status": "queued",
+      "title": "Placeholder task 16"
+    },
+    {
+      "id": "BRCKD-017",
+      "lane": "wire",
+      "status": "queued",
+      "title": "Placeholder task 17"
+    },
+    {
+      "id": "BRCKD-018",
+      "lane": "crop",
+      "status": "queued",
+      "title": "Placeholder task 18"
+    },
+    {
+      "id": "BRCKD-019",
+      "lane": "wire",
+      "status": "queued",
+      "title": "Placeholder task 19"
+    },
+    {
+      "id": "BRCKD-020",
+      "lane": "crop",
+      "status": "queued",
+      "title": "Placeholder task 20"
+    },
+    {
+      "id": "BRCKD-021",
+      "lane": "wire",
+      "status": "queued",
+      "title": "Placeholder task 21"
+    },
+    {
+      "id": "BRCKD-022",
+      "lane": "crop",
+      "status": "queued",
+      "title": "Placeholder task 22"
+    },
+    {
+      "id": "BRCKD-023",
+      "lane": "wire",
+      "status": "queued",
+      "title": "Placeholder task 23"
+    },
+    {
+      "id": "BRCKD-024",
+      "lane": "crop",
+      "status": "queued",
+      "title": "Placeholder task 24"
+    },
+    {
+      "id": "BRCKD-025",
+      "lane": "wire",
+      "status": "queued",
+      "title": "Placeholder task 25"
+    }
+  ]
+}
