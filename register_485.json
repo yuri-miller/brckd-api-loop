@@ -349,10 +349,12 @@
     {
       "id": "BRCKD-032",
       "lane": "crop",
-      "status": "queued",
+      "status": "claimed",
       "title": "Placeholder task 32",
       "packet_json": "",
-      "depends_on": []
+      "depends_on": [],
+      "claimed_lane": "crop",
+      "lease_timestamp": "2026-12-23T02:40:20+00:00"
     },
     {
       "id": "BRCKD-033",
