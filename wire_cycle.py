@@ -17,7 +17,8 @@ def execute_claude(packet):
     r = requests.post("https://api.anthropic.com/v1/messages", headers={"x-api-key": ANTHROPIC_KEY, "anthropic-version": "2023-06-01", "content-type": "application/json"}, json={"model": "claude-sonnet-5-5", "max_tokens": 2000, "messages": [{"role": "user", "content": packet}]}, timeout=300)
     print(r.status_code)
     print(r.text)
-    return r.json()["content"][0]["text"]
+    blocks = r.json()["content"]
+    return next(b["text"] for b in blocks if b.get("type") == "text")
 def main():
     reg = load_register()
     job = next_queued(reg)
@@ -35,38 +36,3 @@ def main():
     save_register(reg)
     print(f"Done {job['id']} author={job['author_seconds']}s exec={job['exec_seconds']}s")
 if __name__ == "__main__": main()
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
-
