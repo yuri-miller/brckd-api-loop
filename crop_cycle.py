@@ -18,11 +18,9 @@ def setup_git():
     if git("config", "user.email", check=False).returncode != 0:
         git("config", "user.email", "41898282+github-actions[bot]@users.noreply.github.com")
 def sync_main():
-    # Discard any local unpushed state and load the latest register from origin.
     git("fetch", "-q", "origin", f"+refs/heads/{BRANCH}:refs/remotes/origin/{BRANCH}")
     git("reset", "-q", "--hard", f"origin/{BRANCH}")
 def commit_and_push(message):
-    # Returns True if pushed, False if origin/{BRANCH} moved first (caller reloads and retries).
     git("add", REG)
     if git("diff", "--cached", "--quiet", check=False).returncode == 0: return True
     git("commit", "-q", "-m", message)
@@ -32,53 +30,42 @@ def commit_and_push(message):
     return False
 def eligible(j, attempted):
     return j["status"] == "queued" and j.get("lane") == LANE and j["id"] not in attempted
-def claim_next(attempted):
-    # Atomically claim the next queued job of this lane by pushing the claim to origin/{BRANCH}.
-    # A rejected push means another worker pushed first: reload and pick again.
+def claim_next(reg, attempted):
+    # Claim in memory only. The register is committed once, at the end of the run.
+    job = next((j for j in reg["jobs"] if eligible(j, attempted)), None)
+    if not job: return None
+    job["status"] = "claimed"
+    job["claimed_lane"] = LANE
+    job["lease_timestamp"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+    print(f"Claimed {job['id']} lane={LANE} lease={job['lease_timestamp']}")
+    return job
+def mark_done(job, fields):
+    job["status"] = "done"
+    job.update(fields)
+    for k in CLAIM_FIELDS: job.pop(k, None)
+def release_claim(job):
+    job["status"] = "queued"
+    for k in CLAIM_FIELDS: job.pop(k, None)
+def commit_final(results):
+    # One commit at the end. Merge only this lane's finished jobs onto the latest register.
+    if not results:
+        print("No register changes to commit")
+        return
+    setup_git()
     for _ in range(MAX_PUSH_TRIES):
         sync_main()
         reg = load_register()
-        job = next((j for j in reg["jobs"] if eligible(j, attempted)), None)
-        if not job: return None
-        job["status"] = "claimed"
-        job["claimed_lane"] = LANE
-        job["lease_timestamp"] = datetime.now(timezone.utc).isoformat(timespec="seconds")
+        for job in reg["jobs"]:
+            if job["id"] in results and job.get("lane") == LANE:
+                src = results[job["id"]]
+                job.clear()
+                job.update(src)
         save_register(reg)
-        if commit_and_push(f"Claim {job['id']} for {LANE}"):
-            print(f"Claimed {job['id']} lane={LANE} lease={job['lease_timestamp']}")
-            return dict(job)
+        if commit_and_push(f"Save {LANE} register after run"):
+            print(f"Committed register_485.json once for {LANE}")
+            return
         time.sleep(0.5)
-    raise RuntimeError(f"Could not push a claim after {MAX_PUSH_TRIES} tries")
-def update_claimed(job_id, mutate, message):
-    # Apply mutate to our claimed job on top of the latest register, so other lanes' updates are kept.
-    for _ in range(MAX_PUSH_TRIES):
-        sync_main()
-        reg = load_register()
-        job = next((j for j in reg["jobs"] if j["id"] == job_id), None)
-        if job is None or job["status"] != "claimed" or job.get("claimed_lane") != LANE:
-            print(f"Not updating {job_id}: it is no longer claimed by {LANE}")
-            return False
-        mutate(job)
-        save_register(reg)
-        if commit_and_push(message): return True
-        time.sleep(0.5)
-    raise RuntimeError(f"Could not push update for {job_id} after {MAX_PUSH_TRIES} tries")
-def mark_done(job_id, fields):
-    def mutate(job):
-        job["status"] = "done"
-        job.update(fields)
-        for k in CLAIM_FIELDS: job.pop(k, None)
-    return update_claimed(job_id, mutate, f"Done {job_id} ({LANE})")
-def release_claim(job_id):
-    # A failed job goes back to queued with its claim fields cleared, so a later run can retry it.
-    def mutate(job):
-        job["status"] = "queued"
-        for k in CLAIM_FIELDS: job.pop(k, None)
-    return update_claimed(job_id, mutate, f"Release {job_id} back to queued ({LANE})")
-def next_queued(reg):
-    for j in reg["jobs"]:
-        if j["status"] == "queued" and j.get("lane") == LANE: return j
-    return None
+    raise RuntimeError(f"Could not push final register for {LANE} after {MAX_PUSH_TRIES} tries")
 def author_packet(job):
     r = requests.post("https://api.openai.com/v1/chat/completions", headers={"Authorization": f"Bearer {OPENAI_KEY}"}, json={"model": "gpt-4o-mini", "messages": [{"role": "system", "content": "Author a concise job packet for a coding task. Return JSON with keys: instructions, files_touched, acceptance_criteria, test_cmd."}, {"role": "user", "content": json.dumps(job)}]}, timeout=120)
     print(r.status_code)
@@ -91,32 +78,36 @@ def execute_claude(packet):
     blocks = r.json()["content"]
     return next(b["text"] for b in blocks if b.get("type") == "text")
 def main():
-    setup_git()
-    sync_main()
     reg = load_register()
     total = sum(1 for j in reg["jobs"] if j["status"] == "queued" and j.get("lane") == LANE)
     if not total: print("No queued jobs"); return
     attempted = set()
+    results = {}
     cycle = 0
-    while True:
-        job = claim_next(attempted)
-        if not job: break
-        cycle += 1
-        print(f"Cycle {cycle} of {total}")
-        attempted.add(job["id"])
-        try:
-            t0 = time.time()
-            packet = author_packet(job)
-            t1 = time.time()
-            result = execute_claude(packet)
-            t2 = time.time()
-            fields = {"packet": packet, "result": result, "author_seconds": round(t1 - t0, 1), "exec_seconds": round(t2 - t1, 1)}
-            if mark_done(job["id"], fields):
-                print(f"Done {job['id']} author={fields['author_seconds']}s exec={fields['exec_seconds']}s")
-        except Exception as e:
-            print(f"Error {job['id']}: {type(e).__name__}: {e}")
+    run_t0 = time.time()
+    try:
+        while True:
+            job = claim_next(reg, attempted)
+            if not job: break
+            cycle += 1
+            print(f"Cycle {cycle} of {total}")
+            attempted.add(job["id"])
             try:
-                if release_claim(job["id"]): print(f"Released {job['id']} back to queued")
-            except Exception as e2:
-                print(f"Error releasing {job['id']}: {type(e2).__name__}: {e2}")
+                t0 = time.time()
+                packet = author_packet(job)
+                t1 = time.time()
+                result = execute_claude(packet)
+                t2 = time.time()
+                fields = {"packet": packet, "result": result, "author_seconds": round(t1 - t0, 1), "exec_seconds": round(t2 - t1, 1)}
+                mark_done(job, fields)
+                results[job["id"]] = dict(job)
+                print(f"Done {job['id']} author={fields['author_seconds']}s exec={fields['exec_seconds']}s cycle={round(t2 - t0, 1)}s")
+            except Exception as e:
+                print(f"Error {job['id']}: {type(e).__name__}: {e}")
+                release_claim(job)
+                results[job["id"]] = dict(job)
+                print(f"Released {job['id']} back to queued")
+    finally:
+        print(f"Run seconds {round(time.time() - run_t0, 1)}")
+        commit_final(results)
 if __name__ == "__main__": main()
