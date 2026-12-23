@@ -119,11 +119,13 @@
     {
       "id": "BRCKD-012",
       "lane": "crop",
-      "status": "claimed",
+      "status": "done",
       "title": "Placeholder task 12",
       "packet_json": "",
-      "claimed_lane": "crop",
-      "lease_timestamp": "2026-12-23T02:36:01+00:00"
+      "packet": "```json\n{\n  \"instructions\": \"Implement the specified feature for Crop Management in the existing codebase. Ensure all new code follows the coding standards of the project. Documentation should be updated where necessary. You will be provided with a description of the feature if it's not already in the task details.\",\n  \"files_touched\": [\n    \"src/cropManager.js\",\n    \"src/cropData.json\",\n    \"src/utils/helpers.js\"\n  ],\n  \"acceptance_criteria\": [\n    \"Feature is implemented according to the specifications provided.\",\n    \"Code is clean, follows the project's style guide, and includes comments where necessary.\",\n    \"All existing tests pass, and new tests are added for the new feature.\",\n    \"Documentation is updated to reflect changes.\"\n  ],\n  \"test_cmd\": \"npm run test\"\n}\n```",
+      "result": "The task details don't include a description of the Crop Management feature, and I can't see your repository. The spec only names the files (`src/cropManager.js`, `src/cropData.json`, `src/utils/helpers.js`) and the test command. I'd rather not guess at requirements and write code you'd have to rework.\n\n**What I need from you**\n\n1. **Feature description.** For example: add or remove crops, track growth stages, calculate harvest dates, filter by season, or validate crop data. Include any expected inputs, outputs, and edge cases.\n2. **Current contents of the touched files.** Please paste `src/cropManager.js`, `src/cropData.json` (or a representative sample), and `src/utils/helpers.js`.\n3. **Project conventions.** Any of these would help:\n   - Module system (CommonJS or ESM)\n   - Linter/formatter config (ESLint, Prettier)\n   - Test framework (Jest, Mocha, etc.) and where tests live\n   - Documentation location (README, `docs/`, JSDoc)\n4. **Constraints.** Backward compatibility, data schema changes, or performance requirements.\n\n**What I'll deliver once I have that**\n\n- **Implementation** in `cropManager.js`, with shared logic factored into `utils/helpers.js`.\n- **Data changes** to `cropData.json` if the schema or entries need to change, with any migration notes.\n- **Tests** covering the new behavior and edge cases, alongside the existing tests. I'll write them to pass under `npm run test`, but you'll need to run that yourself since I can't execute code here.\n- **Documentation** updates, including JSDoc comments and README or docs changes.\n- **A short summary** of what changed and why.\n\nIf you send the feature description and the file contents, I'll start right away.",
+      "author_seconds": 4.3,
+      "exec_seconds": 6.6
     },
     {
       "id": "BRCKD-013",
