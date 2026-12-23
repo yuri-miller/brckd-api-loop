@@ -75,11 +75,13 @@
     {
       "id": "BRCKD-008",
       "lane": "crop",
-      "status": "claimed",
+      "status": "done",
       "title": "Placeholder task 8",
       "packet_json": "",
-      "claimed_lane": "crop",
-      "lease_timestamp": "2026-12-23T02:35:16+00:00"
+      "packet": "```json\n{\n  \"instructions\": \"Implement a function that generates a placeholder string with a specified length. The function should take an integer as input and return a string containing that many '#' characters.\",\n  \"files_touched\": [\"placeholder_generator.py\", \"test_placeholder_generator.py\"],\n  \"acceptance_criteria\": [\n    \"Function successfully returns a string of the correct length\",\n    \"Output string consists solely of '#' characters\",\n    \"Function handles edge cases, such as zero and negative input\"\n  ],\n  \"test_cmd\": \"pytest test_placeholder_generator.py\"\n}\n```",
+      "result": "I can't run `pytest` here, so the tests below haven't been run.\n\n## `placeholder_generator.py`\n\n```python\ndef generate_placeholder(length: int) -> str:\n    \"\"\"Return a string made of `length` '#' characters.\n\n    Args:\n        length: Number of '#' characters to generate. Zero returns an empty string.\n\n    Raises:\n        TypeError: If `length` is not an integer (bools are rejected too).\n        ValueError: If `length` is negative.\n    \"\"\"\n    if isinstance(length, bool) or not isinstance(length, int):\n        raise TypeError(f\"length must be an int, got {type(length).__name__}\")\n    if length < 0:\n        raise ValueError(f\"length must be non-negative, got {length}\")\n    return \"#\" * length\n```\n\n## `test_placeholder_generator.py`\n\n```python\nimport pytest\n\nfrom placeholder_generator import generate_placeholder\n\n\n@pytest.mark.parametrize(\"length\", [1, 2, 5, 10, 100, 1000])\ndef test_returns_correct_length(length):\n    assert len(generate_placeholder(length)) == length\n\n\n@pytest.mark.parametrize(\"length\", [1, 5, 50])\ndef test_only_hash_characters(length):\n    result = generate_placeholder(length)\n    assert set(result) == {\"#\"}\n\n\ndef test_exact_output():\n    assert generate_placeholder(3) == \"###\"\n\n\ndef test_zero_returns_empty_string():\n    assert generate_placeholder(0) == \"\"\n\n\n@pytest.mark.parametrize(\"length\", [-1, -10, -1000])\ndef test_negative_raises_value_error(length):\n    with pytest.raises(ValueError):\n        generate_placeholder(length)\n\n\n@pytest.mark.parametrize(\"bad\", [3.5, \"5\", None, [3], True])\ndef test_non_integer_raises_type_error(bad):\n    with pytest.raises(TypeError):\n        generate_placeholder(bad)\n```\n\n## Design decisions\n\n- **Zero** returns `\"\"`, which is the natural result of `\"#\" * 0`.\n- **Negative input** raises `ValueError`. The spec doesn't say what to do here. Python's `\"#\" * -3` would silently return `\"\"`, which can hide caller bugs, so I chose to fail loudly. If you'd rather return `\"\"`, delete the `length < 0` check and change the negative test to assert `== \"\"`.\n- **Non-integers** raise `TypeError`. `bool` is rejected explicitly because it is a subclass of `int` and `True` would otherwise yield `\"#\"`.\n\nRun with: `pytest test_placeholder_generator.py`",
+      "author_seconds": 2.5,
+      "exec_seconds": 6.4
     },
     {
       "id": "BRCKD-009",
