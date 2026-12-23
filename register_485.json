@@ -158,11 +158,13 @@
     {
       "id": "BRCKD-015",
       "lane": "wire",
-      "status": "claimed",
+      "status": "done",
       "title": "Placeholder task 15",
       "packet_json": "",
-      "claimed_lane": "wire",
-      "lease_timestamp": "2026-12-23T02:37:09+00:00"
+      "packet": "```json\n{\n  \"instructions\": \"Implement the specified functionality in the target files, ensuring adherence to the code style guidelines. Add necessary unit tests to validate your changes.\",\n  \"files_touched\": [\n    \"src/wire/controller.js\",\n    \"src/wire/service.js\",\n    \"src/tests/wire.test.js\"\n  ],\n  \"acceptance_criteria\": [\n    \"Code compiles without errors and passes all unit tests.\",\n    \"All new features are documented in-line.\",\n    \"Code is reviewed and approved by at least one team member.\"\n  ],\n  \"test_cmd\": \"npm test\"\n}\n```",
+      "result": "I can't implement this yet because the spec has no actual feature description. \"Implement the specified functionality\" doesn't point to anything. I also can't see your repo, so I can't read the existing code or run `npm test`.\n\n**What I need from you**\n\n1. **The feature itself**: what should `controller.js` and `service.js` do (endpoints, inputs and outputs, business rules, error cases)?\n2. **Current contents** of `src/wire/controller.js`, `src/wire/service.js`, and `src/tests/wire.test.js`, or at least the relevant parts, so my changes fit the existing structure.\n3. **Code style guidelines**: a linter config (ESLint/Prettier), or the conventions to follow (module system, async style, naming, JSDoc format).\n4. **Test setup**: the framework (Jest, Mocha, etc.), plus how dependencies are mocked or injected.\n5. **Context on \"wire\"**: for example a wire transfer, a message wire protocol, or dependency wiring. The name is ambiguous.\n\n**What I can and can't cover**\n\n| Acceptance criterion | Status |\n|---|---|\n| Compiles and passes tests | I'll write the code and tests carefully, but you'll need to run `npm test` and share any failures. |\n| New features documented in-line | I'll include JSDoc comments. |\n| Reviewed by a team member | This is on your side. |\n\nIf you share the details above, I'll deliver the controller and service changes with JSDoc, plus unit tests covering the happy paths, edge cases, and error handling. If you'd rather I proceed on assumptions, tell me the intended feature and I'll state my assumptions up front.",
+      "author_seconds": 2.6,
+      "exec_seconds": 5.9
     },
     {
       "id": "BRCKD-016",
