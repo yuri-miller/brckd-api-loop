@@ -1,7 +1,7 @@
 import os, json, time, requests
 ANTHROPIC_KEY = os.environ["ANTHROPIC_KEY"]
 OPENAI_KEY = os.environ["OPENAI_KEY"]
-REG = "register_25.json"
+REG = "register_485.json"
 def load_register(): return json.load(open(REG))
 def save_register(reg): json.dump(reg, open(REG, "w"), indent=2)
 def next_queued(reg):
