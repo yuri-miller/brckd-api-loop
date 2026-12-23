@@ -21,18 +21,33 @@ def execute_claude(packet):
     return next(b["text"] for b in blocks if b.get("type") == "text")
 def main():
     reg = load_register()
-    job = next_queued(reg)
-    if not job: print("No queued jobs"); return
-    t0 = time.time()
-    packet = author_packet(job)
-    t1 = time.time()
-    result = execute_claude(packet)
-    t2 = time.time()
-    job["status"] = "done"
-    job["packet"] = packet
-    job["result"] = result
-    job["author_seconds"] = round(t1 - t0, 1)
-    job["exec_seconds"] = round(t2 - t1, 1)
-    save_register(reg)
-    print(f"Done {job['id']} author={job['author_seconds']}s exec={job['exec_seconds']}s")
+    total = sum(1 for j in reg["jobs"] if j["status"] == "queued")
+    if not total: print("No queued jobs"); return
+    attempted = set()
+    cycle = 0
+    while True:
+        job = None
+        for j in reg["jobs"]:
+            if j["status"] == "queued" and j["id"] not in attempted:
+                job = j
+                break
+        if not job: break
+        cycle += 1
+        print(f"Cycle {cycle} of {total}")
+        attempted.add(job["id"])
+        try:
+            t0 = time.time()
+            packet = author_packet(job)
+            t1 = time.time()
+            result = execute_claude(packet)
+            t2 = time.time()
+            job["status"] = "done"
+            job["packet"] = packet
+            job["result"] = result
+            job["author_seconds"] = round(t1 - t0, 1)
+            job["exec_seconds"] = round(t2 - t1, 1)
+            save_register(reg)
+            print(f"Done {job['id']} author={job['author_seconds']}s exec={job['exec_seconds']}s")
+        except Exception as e:
+            print(f"Error {job['id']}: {type(e).__name__}: {e}")
 if __name__ == "__main__": main()
