@@ -289,10 +289,12 @@
     {
       "id": "BRCKD-027",
       "lane": "wire",
-      "status": "queued",
+      "status": "claimed",
       "title": "Placeholder task 27",
       "packet_json": "",
-      "depends_on": []
+      "depends_on": [],
+      "claimed_lane": "wire",
+      "lease_timestamp": "2026-12-23T02:39:24+00:00"
     },
     {
       "id": "BRCKD-028",
