@@ -255,11 +255,13 @@
     {
       "id": "BRCKD-024",
       "lane": "crop",
-      "status": "claimed",
+      "status": "done",
       "title": "Placeholder task 24",
       "packet_json": "",
-      "claimed_lane": "crop",
-      "lease_timestamp": "2026-12-23T02:38:53+00:00"
+      "packet": "```json\n{\n  \"instructions\": \"Implement the specified features and fix existing bugs in the crop management module. Ensure code is well-documented and follows established coding conventions. Write unit tests for new features.\",\n  \"files_touched\": [\n    \"crop_manager.py\",\n    \"utils.py\",\n    \"test_crop_manager.py\"\n  ],\n  \"acceptance_criteria\": [\n    \"All existing unit tests pass without failures.\",\n    \"New features are implemented as per the specifications.\",\n    \"Code is reviewed and approved by at least one other developer.\",\n    \"Code changes are documented inline and in the README.\"\n  ],\n  \"test_cmd\": \"pytest test_crop_manager.py\"\n}\n```",
+      "result": "I can't start yet because the task spec doesn't include the code or the details of the work. Here is what I need and how I'd proceed.\n\n## What's missing\n\n1. **The source files**: `crop_manager.py`, `utils.py`, and `test_crop_manager.py`. I can't fix bugs or extend code I can't see.\n2. **The feature specifications**: \"Implement the specified features\" doesn't say which features. For example: new crop types, planting/harvest scheduling, yield calculations, or validation rules.\n3. **The bugs**: a description, a failing test, a traceback, or reproduction steps for each one.\n4. **Conventions**: a style guide or tooling (PEP 8, `black`, `ruff`, type hints, docstring format such as Google or NumPy), or just \"match the existing code\".\n5. **The README**: it's listed in the acceptance criteria but not in `files_touched`. Should I update it too?\n\n## Planned approach\n\n1. Run `pytest test_crop_manager.py` to get a baseline of which tests pass and fail.\n2. Reproduce each reported bug with a failing test, then fix it with a minimal change.\n3. Implement each feature in `crop_manager.py`, moving shared helpers into `utils.py` only when they're reused.\n4. Add unit tests for each new feature, covering normal cases, edge cases (empty input, invalid values, boundaries), and error handling.\n5. Add docstrings and inline comments where the logic isn't obvious, matching the existing style.\n6. Add a README section describing the new features and any changed behavior.\n7. Re-run the full test suite to confirm nothing regressed.\n\n## Limits on my side\n\n- I can't run `pytest` myself. I'll reason carefully about the code, but you'll need to run the tests and share any failures.\n- The code review criterion has to be met by a human teammate. I can prepare a clear summary of changes to make that easier.\n\nPlease paste the three files, the feature specs, and the bug descriptions, and I'll get started.",
+      "author_seconds": 3.2,
+      "exec_seconds": 6.8
     },
     {
       "id": "BRCKD-025",
