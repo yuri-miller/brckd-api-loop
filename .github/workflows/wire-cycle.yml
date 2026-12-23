@@ -3,7 +3,7 @@ name: wire-cycle
 on:
   workflow_dispatch:
   schedule:
-    - cron: "*/5 * * * *"
+    - cron: "*/10 * * * *"
 
 jobs:
   wire-cycle:
@@ -26,9 +26,36 @@ jobs:
           OPENAI_KEY: ${{ secrets.OPENAI_API_KEY }}
         run: python wire_cycle.py
 
-      - name: Upload register_25.json
+      - name: Upload register_485.json
         if: always()
         uses: actions/upload-artifact@v4
         with:
-          name: register_25
-          path: register_25.json
+          name: register_485
+          path: register_485.json
+
+  crop-cycle:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Check out the repository
+        uses: actions/checkout@v4
+
+      - name: Set up Python 3.12
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Install requests
+        run: pip install requests
+
+      - name: Run crop_cycle.py
+        env:
+          ANTHROPIC_KEY: ${{ secrets.ANTHROPIC_API_KEY }}
+          OPENAI_KEY: ${{ secrets.OPENAI_API_KEY }}
+        run: python crop_cycle.py
+
+      - name: Upload register_485.json from crop
+        if: always()
+        uses: actions/upload-artifact@v4
+        with:
+          name: register_485_crop
+          path: register_485.json
